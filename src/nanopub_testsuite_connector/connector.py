@@ -408,7 +408,6 @@ _NANOPUB_URI_RE = re.compile(r"http(?:s)?://[^\s<>\"]+/np/R[A-Za-z0-9_\-]{40,}")
 
 def _artifact_code_from_nanopub(path: Path) -> str | None:
     """Opens the file and extracts the artifact code (trusty code) of the nanopub"""
-    print(path)
     try:
         ds = Dataset()
         ds.parse(path, format="trig")
