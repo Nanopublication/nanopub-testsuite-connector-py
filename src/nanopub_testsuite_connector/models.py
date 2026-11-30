@@ -35,8 +35,9 @@ class TestSuiteEntry:
     valid: bool
 
     def read_text(self, encoding: str = "utf-8") -> str:
-        """Return the full content of the test file as a string."""
-        return self.path.read_text(encoding=encoding)
+        """Return the full content of the test file as a string, with line endings left unchanged."""
+        with self.path.open(encoding=encoding, newline="") as file:
+            return file.read()
 
     def read_bytes(self) -> bytes:
         """Return the raw bytes of the test file."""
